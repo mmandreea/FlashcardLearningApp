@@ -173,7 +173,7 @@ export default function StudySessionPage() {
           variant="determinate"
           value={progressValue}
           aria-label="Study session progress"
-          sx={{ height: 10, borderRadius: 5 }}
+          sx={{ height: 6, borderRadius: 1 }}
         />
       </Box>
 

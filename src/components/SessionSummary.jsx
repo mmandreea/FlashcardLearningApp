@@ -7,7 +7,6 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import ReplayIcon from '@mui/icons-material/Replay';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link as RouterLink } from 'react-router-dom';
@@ -24,9 +23,8 @@ export default function SessionSummary({
   const accuracy = total > 0 ? Math.round((knownCount / total) * 100) : 0;
 
   return (
-    <Card elevation={2} sx={{ maxWidth: 640, mx: 'auto', textAlign: 'center' }}>
+    <Card variant="outlined" sx={{ maxWidth: 640, mx: 'auto', textAlign: 'center' }}>
       <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
-        <EmojiEventsIcon color="secondary" sx={{ fontSize: 56, mb: 1 }} />
         <Typography variant="h2" gutterBottom>
           Session Complete!
         </Typography>

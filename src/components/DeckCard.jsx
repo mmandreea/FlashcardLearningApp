@@ -20,7 +20,7 @@ export default function DeckCard({ deck, onEdit, onDelete }) {
   const latestScore = deck.recentScores[0];
 
   return (
-    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+    <Card variant="outlined" sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
       <CardContent sx={{ flexGrow: 1 }}>
         <Typography variant="h6" component="h2" gutterBottom>
           {deck.title}

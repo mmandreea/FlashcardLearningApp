@@ -14,7 +14,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 
 export default function StudyCard({ card, isRevealed, onReveal, onRate }) {
   return (
-    <Card elevation={2} sx={{ maxWidth: 640, mx: 'auto' }}>
+    <Card variant="outlined" sx={{ maxWidth: 640, mx: 'auto' }}>
       <CardContent sx={{ p: { xs: 3, sm: 5 } }}>
         <Box
           sx={{
