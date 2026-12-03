@@ -27,7 +27,7 @@ export default function Layout() {
         </Toolbar>
       </AppBar>
 
-      <Container component="main" maxWidth="lg" sx={{ py: 4, flexGrow: 1 }}>
+      <Container component="main" maxWidth="lg" sx={{ py: { xs: 2, sm: 4 }, flexGrow: 1 }}>
         <Outlet />
       </Container>
     </Box>
