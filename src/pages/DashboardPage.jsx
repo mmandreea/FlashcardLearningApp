@@ -12,15 +12,14 @@ import {
 import AddIcon from '@mui/icons-material/Add';
 import DownloadIcon from '@mui/icons-material/Download';
 import SearchIcon from '@mui/icons-material/Search';
-import { useDecks } from '../context/DeckContext';
+import { useDecks } from '../hooks/useDecks';
 import DeckCard from '../components/DeckCard';
 import DeckFormDialog from '../components/DeckFormDialog';
 import ConfirmDialog from '../components/ConfirmDialog';
 import EmptyState from '../components/EmptyState';
 
 export default function DashboardPage() {
-  const { decks, storageError, createDeck, updateDeck, deleteDeck, importStarterDecks } =
-    useDecks();
+  const { decks, createDeck, updateDeck, deleteDeck, importStarterDecks } = useDecks();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
@@ -83,10 +82,12 @@ export default function DashboardPage() {
     <Box>
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ xs: 'stretch', sm: 'center' }}
         spacing={2}
-        sx={{ mb: 3 }}
+        sx={{
+          mb: 3,
+          justifyContent: 'space-between',
+          alignItems: { xs: 'stretch', sm: 'center' },
+        }}
       >
         <Typography variant="h1">My Decks</Typography>
 
@@ -103,12 +104,6 @@ export default function DashboardPage() {
           </Button>
         </Stack>
       </Stack>
-
-      {storageError && (
-        <Alert severity="error" sx={{ mb: 3 }}>
-          {storageError}
-        </Alert>
-      )}
 
       {decks.length > 0 && (
         <TextField

@@ -13,7 +13,7 @@ export default function EmptyState({ title, description, actionLabel, onAction }
         bgcolor: 'background.paper',
       }}
     >
-      <Typography variant="h6" gutterBottom>
+      <Typography variant="h6" component="h2" gutterBottom>
         {title}
       </Typography>
       <Typography color="text.secondary" sx={{ mb: actionLabel ? 3 : 0 }}>

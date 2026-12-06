@@ -33,7 +33,7 @@ export default function SessionSummary({
         </Typography>
 
         <Box sx={{ mb: 3 }}>
-          <Typography variant="h3" color="primary" fontWeight={700}>
+          <Typography variant="h3" component="p" color="primary" fontWeight={700}>
             {knownCount} / {total}
           </Typography>
           <Typography variant="body2" color="text.secondary">
@@ -44,10 +44,8 @@ export default function SessionSummary({
         <Stack
           direction="row"
           spacing={1.5}
-          justifyContent="center"
-          flexWrap="wrap"
           useFlexGap
-          sx={{ mb: 4 }}
+          sx={{ mb: 4, justifyContent: 'center', flexWrap: 'wrap' }}
         >
           <Chip label={`${knownCount} Known`} color="success" variant="outlined" />
           <Chip

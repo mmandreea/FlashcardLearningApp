@@ -50,7 +50,7 @@ export default function StudyCard({ card, isRevealed, onReveal, onRate }) {
 
         <Box aria-live="polite">
           {!isRevealed ? (
-            <Stack spacing={2} alignItems="center" sx={{ pt: 2 }}>
+            <Stack spacing={2} sx={{ alignItems: 'center', pt: 2 }}>
               <Button
                 variant="contained"
                 size="large"
@@ -91,7 +91,7 @@ export default function StudyCard({ card, isRevealed, onReveal, onRate }) {
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
                 spacing={2}
-                justifyContent="center"
+                sx={{ justifyContent: 'center' }}
               >
                 <Button
                   variant="outlined"

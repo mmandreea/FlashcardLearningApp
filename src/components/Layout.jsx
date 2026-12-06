@@ -1,8 +1,11 @@
-import { AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
+import { Alert, AppBar, Box, Button, Container, Toolbar, Typography } from '@mui/material';
 import StyleIcon from '@mui/icons-material/Style';
 import { Link as RouterLink, Outlet } from 'react-router-dom';
+import { useDecks } from '../hooks/useDecks';
 
 export default function Layout() {
+  const { storageError, clearStorageError } = useDecks();
+
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <AppBar position="static" elevation={1}>
@@ -28,6 +31,11 @@ export default function Layout() {
       </AppBar>
 
       <Container component="main" maxWidth="lg" sx={{ py: { xs: 2, sm: 4 }, flexGrow: 1 }}>
+        {storageError && (
+          <Alert severity="error" onClose={clearStorageError} sx={{ mb: 3 }}>
+            {storageError}
+          </Alert>
+        )}
         <Outlet />
       </Container>
     </Box>

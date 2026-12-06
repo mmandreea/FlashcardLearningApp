@@ -16,7 +16,7 @@ import AddIcon from '@mui/icons-material/Add';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import SearchIcon from '@mui/icons-material/Search';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-import { useDecks } from '../context/DeckContext';
+import { useDecks } from '../hooks/useDecks';
 import CardItem from '../components/CardItem';
 import CardFormDialog from '../components/CardFormDialog';
 import ConfirmDialog from '../components/ConfirmDialog';
@@ -104,10 +104,12 @@ export default function DeckDetailPage() {
 
       <Stack
         direction={{ xs: 'column', sm: 'row' }}
-        justifyContent="space-between"
-        alignItems={{ xs: 'stretch', sm: 'flex-start' }}
         spacing={2}
-        sx={{ mb: 3 }}
+        sx={{
+          mb: 3,
+          justifyContent: 'space-between',
+          alignItems: { xs: 'stretch', sm: 'flex-start' },
+        }}
       >
         <Box>
           <Typography variant="h1" gutterBottom>
@@ -116,7 +118,7 @@ export default function DeckDetailPage() {
           <Typography color="text.secondary" sx={{ mb: 1.5 }}>
             {deck.description || 'No description provided.'}
           </Typography>
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Chip label={`${deck.cards.length} ${deck.cards.length === 1 ? 'card' : 'cards'}`} size="small" />
             {practiceCount > 0 && (
               <Chip
@@ -151,7 +153,7 @@ export default function DeckDetailPage() {
           <Typography variant="subtitle2" component="h2" gutterBottom>
             Recent Study Scores
           </Typography>
-          <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             {deck.recentScores.map((score, index) => (
               <Chip
                 key={`${score.date}-${index}`}

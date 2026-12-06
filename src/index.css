@@ -2,7 +2,7 @@ body {
   margin: 0;
 }
 
-/* Mobile responsiveness overrides below. Desktop layout/styles are untouched outside these media queries. */
+/* Base font scaling on small screens. Component-level mobile tweaks live in src/theme/theme.js. */
 
 @media (max-width: 768px) {
   html,
@@ -13,27 +13,10 @@ body {
   html {
     font-size: 15px;
   }
-
-  .MuiButtonBase-root {
-    min-height: 44px;
-  }
-
-  .MuiCardActions-root {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .MuiDialog-paper {
-    margin: 16px;
-  }
 }
 
 @media (max-width: 480px) {
   html {
     font-size: 14px;
-  }
-
-  .MuiDialog-paper {
-    margin: 8px;
   }
 }

@@ -30,7 +30,7 @@ export default function DeckCard({ deck, onEdit, onDelete }) {
           {deck.description || 'No description provided.'}
         </Typography>
 
-        <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <Chip label={`${totalCards} ${totalCards === 1 ? 'card' : 'cards'}`} size="small" />
           {practiceCount > 0 && (
             <Chip

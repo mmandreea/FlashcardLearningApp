@@ -13,7 +13,7 @@ This app helps you create and study flashcard decks using active recall instead 
 - Rate each card as "Needs practice" or "Got it" (also supports keyboard shortcuts: Space to reveal, `1`/`2` to rate).
 - Cards marked "Needs practice" are sorted to the front of the queue in the next session.
 - Session summary screen showing known/total score and a "Study Needs Practice Cards" or "Restart Full Deck" option.
-- Per-deck history of the last 5 study session scores.
+- Per-deck history of the last 5 full-deck study session scores ("Needs practice" review sessions update the cards but aren't counted as scores).
 - Form validation (title/description/front/back length limits) with inline error messages.
 - Confirmation dialogs before deleting a deck or a card.
 - Responsive layout: the deck grid goes from 1 to 2 to 3 columns, header buttons and the study rating buttons stack vertically on small screens, and padding and study page heading sizes shrink on mobile.
@@ -114,8 +114,7 @@ All data is static or local — there is no API and no database.
 
 - No backend, accounts, or authentication — all data lives in one browser's `localStorage` and is lost if it's cleared, and isn't shared across devices.
 - No backup/export or import of user-created decks (only the bundled starter decks can be imported).
-- `localStorage` read/write errors are caught and surfaced as an on-screen message, but there is no retry or fallback storage.
+- `localStorage` read/write errors are caught and shown as a dismissible alert on every page. If saved data can't be read, the app starts empty and leaves the stored data alone until you make a change, but there is no retry or fallback storage.
 - Automated tests are component tests only, and there are no end-to-end specs. `DeckDetailPage`, `SessionSummary`, `ConfirmDialog`, and `NotFoundPage` don't have specs of their own and are still checked by hand.
-- `eslint .` currently reports pre-existing errors (`react-hooks/set-state-in-effect` in `useLocalStorage.js`, `CardFormDialog.jsx`, `DeckFormDialog.jsx`; `react-refresh/only-export-components` in `DeckContext.jsx`).
 - Study session state (current position, reveal state) is kept only in memory; refreshing the page during a session loses progress.
 - No pagination or virtualization — deck/card lists render in full, which could become slow with very large decks.

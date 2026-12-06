@@ -1,11 +1,13 @@
-import { createContext, useContext } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { DeckContext } from './DeckContextInstance';
 import starterDecks from '../data/starterDecks.json';
 
-const DeckContext = createContext(null);
-
 export function DeckProvider({ children }) {
-  const [decks, setDecks, storageError] = useLocalStorage('flashcard_app_decks_v1', []);
+  const [decks, setDecks, storageError, clearStorageError] = useLocalStorage(
+    'flashcard_app_decks_v1',
+    [],
+    Array.isArray
+  );
 
   const createDeck = ({ title, description }) => {
     const newDeck = {
@@ -87,12 +89,17 @@ export function DeckProvider({ children }) {
     const decksToImport = starterDecks.filter((d) => !existingIds.has(d.id));
 
     if (decksToImport.length > 0) {
-      setDecks((prev) => [...decksToImport, ...prev]);
+      setDecks((prev) => {
+        const currentIds = new Set(prev.map((d) => d.id));
+        return [...starterDecks.filter((d) => !currentIds.has(d.id)), ...prev];
+      });
     }
     return decksToImport.length;
   };
 
-  const recordStudySession = (deckId, { known, total, ratingsByCardId }) => {
+  // Practice-only sessions still update each card's needsPractice flag, but they
+  // don't add to recentScores, so the score history always reflects full-deck runs.
+  const recordStudySession = (deckId, { known, total, ratingsByCardId, isPracticeOnly }) => {
     const scoreEntry = {
       date: new Date().toISOString(),
       known,
@@ -112,7 +119,9 @@ export function DeckProvider({ children }) {
         return {
           ...deck,
           cards: updatedCards,
-          recentScores: [scoreEntry, ...deck.recentScores].slice(0, 5),
+          recentScores: isPracticeOnly
+            ? deck.recentScores
+            : [scoreEntry, ...deck.recentScores].slice(0, 5),
         };
       })
     );
@@ -125,6 +134,7 @@ export function DeckProvider({ children }) {
       value={{
         decks,
         storageError,
+        clearStorageError,
         getDeckById,
         createDeck,
         updateDeck,
@@ -139,12 +149,4 @@ export function DeckProvider({ children }) {
       {children}
     </DeckContext.Provider>
   );
-}
-
-export function useDecks() {
-  const context = useContext(DeckContext);
-  if (!context) {
-    throw new Error('useDecks must be used within a DeckProvider');
-  }
-  return context;
 }

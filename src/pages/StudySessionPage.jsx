@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Link as RouterLink, useParams } from 'react-router-dom';
-import { useDecks } from '../context/DeckContext';
+import { useDecks } from '../hooks/useDecks';
 import {
   createInitialStudyState,
   studySessionReducer,
@@ -50,6 +50,7 @@ export default function StudySessionPage() {
           known: finalKnown,
           total: state.queue.length,
           ratingsByCardId: finalRatings,
+          isPracticeOnly: state.practiceOnlyMode,
         });
       }
 
@@ -64,6 +65,7 @@ export default function StudySessionPage() {
       state.queue.length,
       state.ratingsByCardId,
       state.knownCount,
+      state.practiceOnlyMode,
       recordStudySession,
     ]
   );
@@ -131,11 +133,9 @@ export default function StudySessionPage() {
       <Box sx={{ maxWidth: 640, mx: 'auto', mb: 5 }}>
         <Stack
           direction="row"
-          alignItems="center"
           spacing={2}
-          flexWrap="wrap"
           useFlexGap
-          sx={{ mb: 2.5 }}
+          sx={{ mb: 2.5, alignItems: 'center', flexWrap: 'wrap' }}
         >
           <Typography
             variant="h1"

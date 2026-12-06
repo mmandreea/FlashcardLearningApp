@@ -17,12 +17,11 @@ export default function CardItem({ card, onEdit, onDelete }) {
       <CardContent>
         <Stack
           direction="row"
-          justifyContent="space-between"
-          alignItems="flex-start"
           spacing={2}
+          sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}
         >
           <Box sx={{ flexGrow: 1 }}>
-            <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700}>
                 FRONT
               </Typography>
