@@ -139,9 +139,9 @@ A couple of things weren't in my original plan but made sense once I was actuall
 
 ### Mobile screenshots
 
-![Dashboard on mobile](screenshots/mobile-dashboard.png)
-![Deck detail on mobile](screenshots/mobile-deck-detail.png)
-![Study session on mobile](screenshots/mobile-study-session.png)
+![Dashboard on mobile](docs/screenshots/mobile-dashboard.png)
+![Deck detail on mobile](docs/screenshots/mobile-deck-detail.png)
+![Study session on mobile](docs/screenshots/mobile-study-session.png)
 
 ### Cypress test results
 ![Cypress component test results](docs/screenshots/cypress-results-CardFormDialog.png)
