@@ -144,10 +144,10 @@ A couple of things weren't in my original plan but made sense once I was actuall
 ![Study session on mobile](screenshots/mobile-study-session.png)
 
 ### Cypress test results
-![Cypress component test results](screenshots/cypress-results-CardFormDialog.png)
-![Cypress component test results](screenshots/cypress-results-DashboardPage.png)
-![Cypress component test results](screenshots/cypress-results-DeckFormDialog.png)
-![Cypress component test results](screenshots/cypress-results-StudySessionPage.png)
+![Cypress component test results](docs/screenshots/cypress-results-CardFormDialog.png)
+![Cypress component test results](docs/screenshots/cypress-results-DashboardPage.png)
+![Cypress component test results](docs/screenshots/cypress-results-DeckFormDialog.png)
+![Cypress component test results](docs/screenshots/cypress-results-StudySessionPage.png)
 
 ### How it compares to my plan
 Everything on my must-have list is in, plus the optional "study only needs-practice cards" feature, which is on the session summary screen. Accounts, a backend, and chat are still left out, as planned.

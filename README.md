@@ -97,10 +97,10 @@ Each test clears `localStorage` first, and the components are mounted inside the
 
 ### Cypress component tests
 
-![Cypress component test results](screenshots/cypress-results-CardFormDialog.png)
-![Cypress component test results](screenshots/cypress-results-DashboardPage.png)
-![Cypress component test results](screenshots/cypress-results-DeckFormDialog.png)
-![Cypress component test results](screenshots/cypress-results-StudySessionPage.png)
+![Cypress component test results](docs/screenshots/cypress-results-CardFormDialog.png)
+![Cypress component test results](docs/screenshots/cypress-results-DashboardPage.png)
+![Cypress component test results](docs/screenshots/cypress-results-DeckFormDialog.png)
+![Cypress component test results](docs/screenshots/cypress-results-StudySessionPage.png)
 
 ## Data Source
 
