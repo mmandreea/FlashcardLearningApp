@@ -91,9 +91,9 @@ Each test clears `localStorage` first, and the components are mounted inside the
 
 ### Mobile
 
-![Dashboard on mobile](docs/screenshots/mobile-dashboard.png)
-
-![Study session on mobile](docs/screenshots/mobile-study-session.png)
+![Dashboard on mobile](screenshots/mobile-dashboard.png)
+![Deck detail on mobile](screenshots/mobile-deck-detail.png)
+![Study session on mobile](screenshots/mobile-study-session.png)
 
 ### Cypress component tests
 
