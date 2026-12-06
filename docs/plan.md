@@ -89,24 +89,26 @@ A few things I made a point of getting right:
 - Form errors show up as both a red border and helper text, so the problem isn't conveyed only through colour.
 
 ## 9. Testing plan
-I haven't written automated tests for this yet, so this is my manual checklist — and the list I'd turn into real tests if I come back to this project.
+This started out as a manual checklist only. I've since turned the parts I kept re-checking most into Cypress component tests (in `cypress/component/`, run with `npm run cy:open` or `npm run cy:run -- --component`):
+- `DeckFormDialog` — create vs edit mode, title limits (too short, whitespace-only, over 60), description over 160, valid submit, Cancel.
+- `CardFormDialog` — create vs edit mode, front/back required, 300-character limit on each side, valid submit, Cancel.
+- `DashboardPage` — empty state, importing starter decks twice without duplicates, search with the no-match state and Clear Search, opening the create/edit dialogs, deleting a deck through the confirm dialog.
+- `StudySessionPage` — prompt and progress text, "needs practice" cards first, reveal by button and by Space, rating by button and by `1`/`2`, summary after the last card.
 
-Things I want to walk through every time I touch the app:
-- Deck and card CRUD, including cancel/confirm on the delete dialogs.
-- Search on both decks and cards, including the no-results state and clearing it.
-- Importing starter decks twice and confirming nothing duplicates.
-- A full study session end to end, for both "Got it" and "Needs practice", including the keyboard shortcuts.
-- "Needs practice" cards showing up first on the next session.
-- Both options on the session summary ("Study Needs Practice" vs "Restart Full Deck").
+Every test starts from a cleared `localStorage`, and the page tests mount inside my theme, a `MemoryRouter`, and `DeckProvider` so they behave like the real app.
+
+What I still check by hand, because the tests don't reach it:
+- Card CRUD and card search on the deck detail page, including cancel/confirm on the delete dialog.
+- Both options on the session summary ("Study Needs Practice" vs "Restart Full Deck") actually starting the right session.
 - Recent scores updating and staying capped at 5.
+- Cancelling the deck delete dialog.
 
 Edge cases I want to keep an eye on:
 - An empty deck — study button disabled, empty state shown instead.
-- Validation limits on every field.
 - A bad deck/card ID in the URL — should show my error state, not crash.
 - An unknown route — 404 page.
 - localStorage failing — alert shown, app still usable.
-- Resizing across breakpoints to make sure the grid and stacked buttons still hold up.
+- Resizing across breakpoints to make sure the grid, the stacked header buttons, and the stacked rating buttons still hold up.
 
 ## 10. Task breakdown
 Roughly how I worked through it:
@@ -124,8 +126,32 @@ A couple of things weren't in my original plan but made sense once I was actuall
 - I did a UI cleanup pass later on — flattening card shadows, removing button elevation, tightening the border radius — because the default MUI look felt too generic. Same colours throughout, just changed how the shapes read.
 - Everything from my must-have list made it in, and so did the optional "study only the needs-practice cards" feature — it ended up as one of the options on the session summary screen.
 - I stuck to leaving out accounts/auth and chat features, same as planned.
+- I added Cypress component tests (with `@testing-library/cypress`) for the two form dialogs, the dashboard, and the study session. Going through the manual checklist after every change was getting slow, and these are the parts where a small mistake breaks things without me noticing, like validation limits, duplicate imports, and card ordering.
+- I did a mobile pass. The study rating buttons now stack on small screens, the deck detail header stacks like the dashboard one, padding in the layout, study card, and summary is smaller on phones, and the study page title and progress text shrink. On a narrow screen the side-by-side buttons and large padding were squeezing the actual card content.
 
 ## 12. Completion evidence
-- Desktop screenshots: _placeholder — add Dashboard, Deck Detail, Study Session, and Session Summary at desktop width._
-- Mobile screenshots: _placeholder — same views at a mobile width (e.g. 375px), to show the stacked layout._
-- How it compares to my plan: I built everything I set out to build, plus the optional feature. The only real additions along the way were the keyboard shortcuts and the later styling pass — nothing I planned got cut.
+
+### Desktop screenshots
+![Dashboard on desktop](screenshots/desktop-dashboard.png)
+![Deck detail on desktop](screenshots/desktop-deck-detail.png)
+![Study session on desktop](screenshots/desktop-study-session.png)
+![Session summary on desktop](screenshots/desktop-session-summary.png)
+
+### Mobile screenshots
+
+![Dashboard on mobile](screenshots/mobile-dashboard.png)
+![Deck detail on mobile](screenshots/mobile-deck-detail.png)
+![Study session on mobile](screenshots/mobile-study-session.png)
+
+### Cypress test results
+![Cypress component test results](screenshots/cypress-results-CardFormDialog.png)
+![Cypress component test results](screenshots/cypress-results-DashboardPage.png)
+![Cypress component test results](screenshots/cypress-results-DeckFormDialog.png)
+![Cypress component test results](screenshots/cypress-results-StudySessionPage.png)
+
+### How it compares to my plan
+Everything on my must-have list is in, plus the optional "study only needs-practice cards" feature, which is on the session summary screen. Accounts, a backend, and chat are still left out, as planned.
+
+What I added that wasn't in the plan: keyboard shortcuts for studying, the flatter styling pass, the mobile spacing and stacking fixes, and the Cypress component tests. My original testing plan was manual only, so the tests are the biggest change from it.
+
+Where it falls short of what I'd like: the tests cover the dialogs, the dashboard, and the study session, but not the deck detail page, the summary buttons, or the error and 404 states, so those are still manual. There are no end-to-end tests going through the whole app. I also never made the wireframes I mentioned in section 7, and study progress is still lost if the page is refreshed mid-session.
