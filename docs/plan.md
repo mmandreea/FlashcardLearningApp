@@ -132,22 +132,22 @@ A couple of things weren't in my original plan but made sense once I was actuall
 ## 12. Completion evidence
 
 ### Desktop screenshots
-![Dashboard on desktop](docs/screenshots/desktop-dashboard.png)
-![Deck detail on desktop](docs/screenshots/desktop-deck-detail.png)
-![Study session on desktop](docs/screenshots/desktop-study-session.png)
-![Session summary on desktop](docs/screenshots/desktop-session-summary.png)
+![Dashboard on desktop](screenshots/desktop-dashboard.png)
+![Deck detail on desktop](screenshots/desktop-deck-detail.png)
+![Study session on desktop](screenshots/desktop-study-session.png)
+![Session summary on desktop](screenshots/desktop-session-summary.png)
 
 ### Mobile screenshots
 
-![Dashboard on mobile](docs/screenshots/mobile-dashboard.png)
-![Deck detail on mobile](docs/screenshots/mobile-deck-detail.png)
-![Study session on mobile](docs/screenshots/mobile-study-session.png)
+![Dashboard on mobile](screenshots/mobile-dashboard.png)
+![Deck detail on mobile](screenshots/mobile-deck-detail.png)
+![Study session on mobile](screenshots/mobile-study-session.png)
 
 ### Cypress test results
-![Cypress component test results](docs/screenshots/cypress-results-CardFormDialog.png)
-![Cypress component test results](docs/screenshots/cypress-results-DashboardPage.png)
-![Cypress component test results](docs/screenshots/cypress-results-DeckFormDialog.png)
-![Cypress component test results](docs/screenshots/cypress-results-StudySessionPage.png)
+![Cypress component test results](screenshots/cypress-results-CardFormDialog.png)
+![Cypress component test results](screenshots/cypress-results-DashboardPage.png)
+![Cypress component test results](screenshots/cypress-results-DeckFormDialog.png)
+![Cypress component test results](screenshots/cypress-results-StudySessionPage.png)
 
 ### How it compares to my plan
 Everything on my must-have list is in, plus the optional "study only needs-practice cards" feature, which is on the session summary screen. Accounts, a backend, and chat are still left out, as planned.
