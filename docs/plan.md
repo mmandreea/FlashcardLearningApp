@@ -132,10 +132,10 @@ A couple of things weren't in my original plan but made sense once I was actuall
 ## 12. Completion evidence
 
 ### Desktop screenshots
-![Dashboard on desktop](screenshots/desktop-dashboard.png)
-![Deck detail on desktop](screenshots/desktop-deck-detail.png)
-![Study session on desktop](screenshots/desktop-study-session.png)
-![Session summary on desktop](screenshots/desktop-session-summary.png)
+![Dashboard on desktop](docs/screenshots/desktop-dashboard.png)
+![Deck detail on desktop](docs/screenshots/desktop-deck-detail.png)
+![Study session on desktop](docs/screenshots/desktop-study-session.png)
+![Session summary on desktop](docs/screenshots/desktop-session-summary.png)
 
 ### Mobile screenshots
 
