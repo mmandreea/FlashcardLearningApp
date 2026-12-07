@@ -80,7 +80,7 @@ I leaned on `AppBar`, `Card`, `Dialog`, `TextField`, `Chip`, `Stack`, `Snackbar`
 Layout-wise: the deck grid goes 1/2/3 columns from mobile to desktop, header buttons stack on small screens and sit in a row on larger ones, and the study card and summary are capped at a fixed width and centered so they don't stretch awkwardly on big screens.
 
 ### UI planning document
-My UI planning sketches are in a separate PDF: [UI planning (PDF)](UI_Plan.pdf)
+My UI planning sketches are in a separate PDF: [UI planning (PDF)](UI_Plan.pdf?raw=true). The link downloads the file or opens it in your browser's PDF viewer, because GitHub's built-in viewer doesn't always display it.
 
 ## 8. Accessibility plan
 A few things I made a point of getting right:
